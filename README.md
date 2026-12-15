@@ -66,10 +66,6 @@ Like all my apps, it follows the shared architecture and conventions (single act
 | [How it works](docs/how-it-works.md) | Architecture: the overlay, the sheet, the recents list |
 | [Development](docs/development.md) | Building, CI, releases, project layout, the debug log |
 
-## Contributing
-
-Branch from `main`, make the change, and open a pull request. CI must be green before it is merged.
-
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
