@@ -43,9 +43,13 @@ Switch on **Navigation bar** in Fan's settings to cover the system's 3-button na
 own bar: a **Home** button, a button for the **fan**, and a scrolling row of your recent apps (the app you are in
 first, on a faint plate). Tap an app to switch to it. **Long press Home** to open the system task switcher.
 
-It only appears in portrait, with 3-button navigation (not gesture navigation). The trigger stays on top
-of the bar, so move or shrink it in the trigger settings if it covers a button. The bar is the same list as
-the fan, so hidden apps and the app order setting apply to it too.
+While the bar is on, the corner triggers are removed (the fan button replaces them), and a **swipe in from
+either side edge** goes Back, as the system gesture does in gesture navigation. This works through two thin
+invisible strips (20dp wide) along the edges, above the bar, so a swipe that starts there is Fan's and not the
+app's.
+
+It only appears in portrait, with 3-button navigation (not gesture navigation); otherwise the triggers come
+back. The bar is the same list as the fan, so hidden apps and the app order setting apply to it too.
 
 ## Which apps are listed
 

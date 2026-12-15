@@ -86,12 +86,14 @@ class DockAccessibilityService : AccessibilityService() {
     /** Brings the windows in line with the prefs: adds or removes triggers, then lays out and paints each. */
     private fun syncTriggers() {
         val wm = getSystemService(WindowManager::class.java)
-        val count = DockPrefs.getTriggerCount(this)
+        // The navigation bar replaces the triggers while it is on.
+        val count = if (navBarWanted()) 0 else DockPrefs.getTriggerCount(this)
         while (triggerViews.size > count) {
             wm.removeView(triggerViews.removeAt(triggerViews.lastIndex))
             triggerParams.removeAt(triggerParams.lastIndex)
         }
         while (triggerViews.size < count) addTriggerView(triggerViews.size)
+        if (count == 0) return
         triggerViews.forEachIndexed { i, view ->
             fillLayout(triggerParams[i], i)
             wm.updateViewLayout(view, triggerParams[i])
@@ -201,13 +203,16 @@ class DockAccessibilityService : AccessibilityService() {
         return upright && (navMode == 0 || navMode == -1)
     }
 
-    /** Adds or removes the navigation bar to match the setting, and keeps the triggers above it. */
+    /** Adds or removes the navigation bar and the edge swipes to match the setting, and hides or restores the triggers. */
     private fun syncNavBar() {
         val wm = getSystemService(WindowManager::class.java)
         val wanted = navBarWanted()
         if (!wanted) {
             navBar?.let { wm.removeView(it) }
             navBar = null
+            edgeViews.forEach { wm.removeView(it) }
+            edgeViews.clear()
+            syncTriggers()
             return
         }
         if (navBar != null) return
@@ -231,10 +236,40 @@ class DockAccessibilityService : AccessibilityService() {
         wm.addView(bar, params)
         navBar = bar
         Logger.i("navigation bar added, height=${height}px")
-        // Windows stack in the order they were added, so the triggers are re-added above the bar.
-        removeTriggerViews()
+        addEdgeSwipes(wm, height)
         syncTriggers()
         refreshNavBarApps()
+    }
+
+    private val edgeViews = mutableListOf<EdgeSwipeView>()
+
+    /** Strips down both side edges, above the bar, whose inward swipe goes Back, as the system's gesture would. */
+    private fun addEdgeSwipes(wm: WindowManager, barHeight: Int) {
+        val screenHeight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            wm.maximumWindowMetrics.bounds.height()
+        } else {
+            @Suppress("DEPRECATION")
+            android.util.DisplayMetrics().also { wm.defaultDisplay.getRealMetrics(it) }.heightPixels
+        }
+        listOf(false, true).forEach { fromRight ->
+            val params = WindowManager.LayoutParams(
+                dpToPx(EdgeSwipeView.WIDTH_DP),
+                screenHeight - barHeight,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT,
+            ).apply { gravity = Gravity.TOP or (if (fromRight) Gravity.RIGHT else Gravity.LEFT) }
+            val view = EdgeSwipeView(this, fromRight).apply {
+                onSwipe = {
+                    DockActivity.close(haptic = false)
+                    performGlobalAction(GLOBAL_ACTION_BACK)
+                }
+            }
+            wm.addView(view, params)
+            edgeViews.add(view)
+        }
     }
 
     private fun onNavBarFan() {
@@ -303,6 +338,8 @@ class DockAccessibilityService : AccessibilityService() {
         removeTriggerViews()
         navBar?.let { getSystemService(WindowManager::class.java).removeView(it) }
         navBar = null
+        edgeViews.forEach { getSystemService(WindowManager::class.java).removeView(it) }
+        edgeViews.clear()
         return super.onUnbind(intent)
     }
 

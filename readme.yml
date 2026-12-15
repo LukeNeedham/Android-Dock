@@ -12,7 +12,7 @@ description: |
   - **Double tap** it to jump straight back to the previous app.
   - **Long press** it to open the same fan showing actions: Back, Home, Recents, Screenshot, Power menu, Flashlight,
     System settings and Fan settings.
-  - Optionally, replace the 3-button **navigation bar** with a bar of recent apps, Home (long press for the task switcher) and the fan.
+  - Optionally, replace the 3-button **navigation bar** with a bar of recent apps, Home (long press for the task switcher) and the fan; this removes the triggers, and a swipe in from the screen edge goes Back.
   - **Long press an app** in the fan to open its App Info page, where it can be force stopped.
 
   You choose the screen corner, the trigger's size, position and colour, how many rings of apps the fan has, the
