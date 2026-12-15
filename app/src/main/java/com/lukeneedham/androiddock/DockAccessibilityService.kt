@@ -1,7 +1,11 @@
 package com.lukeneedham.androiddock
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.PixelFormat
@@ -11,6 +15,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.Gravity
+import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -47,6 +52,12 @@ class DockAccessibilityService : AccessibilityService() {
         )
         syncTriggers()
         syncNavBar()
+        val screenEvents = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        registerReceiver(screenReceiver, screenEvents)
         DockPrefs.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
     }
 
@@ -237,11 +248,24 @@ class DockAccessibilityService : AccessibilityService() {
         navBar = bar
         Logger.i("navigation bar added, height=${height}px")
         addEdgeSwipes(wm, height)
+        updateNavBarVisibility()
         syncTriggers()
         refreshNavBarApps()
     }
 
     private val edgeViews = mutableListOf<EdgeSwipeView>()
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) = updateNavBarVisibility()
+    }
+
+    /** The bar and its edge swipes are hidden on the lock screen, where the system's own navigation bar is not Fan's to replace. */
+    private fun updateNavBarVisibility() {
+        val locked = getSystemService(KeyguardManager::class.java).isKeyguardLocked
+        val visibility = if (locked) View.GONE else View.VISIBLE
+        navBar?.visibility = visibility
+        edgeViews.forEach { it.visibility = visibility }
+    }
 
     /** Strips down both side edges, above the bar, whose inward swipe goes Back, as the system's gesture would. */
     private fun addEdgeSwipes(wm: WindowManager, barHeight: Int) {
@@ -326,13 +350,19 @@ class DockAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         // Something new came to the front, so the apps on the bar are out of date.
-        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) scheduleNavBarRefresh()
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            updateNavBarVisibility()
+            // The keyguard's state can lag behind the window that announces it.
+            handler.postDelayed(::updateNavBarVisibility, KEYGUARD_RECHECK_MS)
+            scheduleNavBarRefresh()
+        }
     }
 
     override fun onInterrupt() = Unit
 
     override fun onUnbind(intent: Intent?): Boolean {
         Logger.i("service unbound")
+        try { unregisterReceiver(screenReceiver) } catch (e: IllegalArgumentException) { Logger.w("screen receiver was not registered", e) }
         if (instance === this) instance = null
         DockPrefs.prefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
         removeTriggerViews()
@@ -360,6 +390,7 @@ class DockAccessibilityService : AccessibilityService() {
 
         private const val ACTION_DELAY_MS = 350L
         private const val NAV_BAR_REFRESH_MS = 400L
+        private const val KEYGUARD_RECHECK_MS = 300L
         private const val NAV_BAR_APPS_MAX = 12
     }
 }

@@ -48,7 +48,7 @@ either side edge** goes Back, as the system gesture does in gesture navigation. 
 invisible strips (20dp wide) along the edges, above the bar, so a swipe that starts there is Fan's and not the
 app's.
 
-It only appears in portrait, with 3-button navigation (not gesture navigation); otherwise the triggers come
+It is hidden on the lock screen. It only appears in portrait, with 3-button navigation (not gesture navigation); otherwise the triggers come
 back. The bar is the same list as the fan, so hidden apps and the app order setting apply to it too.
 
 ## Which apps are listed
