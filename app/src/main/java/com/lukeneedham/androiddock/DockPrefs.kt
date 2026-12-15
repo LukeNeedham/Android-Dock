@@ -306,6 +306,15 @@ object DockPrefs {
         prefs(context).edit().putStringSet(BLACKLIST_KEY, packages.toSet()).apply()
     }
 
+    /** Whether a bar of recent apps, Home and the fan covers the system's navigation bar. Off by default. */
+    const val NAV_BAR_KEY = "nav_bar_enabled"
+
+    fun getNavBarEnabled(context: Context): Boolean = prefs(context).getBoolean(NAV_BAR_KEY, false)
+
+    fun setNavBarEnabled(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean(NAV_BAR_KEY, value).apply()
+    }
+
     /** The old optional onboarding steps (fan layout, trigger, blacklist), whose progress still tells us who has set up before. */
     private const val LEGACY_ONBOARDING_KEY = "onboarding_optional_done"
     private const val INTRO_KEY = "onboarding_intro_seen"

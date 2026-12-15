@@ -107,4 +107,9 @@
     <string name="action_flashlight">Flashlight</string>
     <string name="blacklist_open">Edit hidden apps (%1$d)</string>
     <string name="part_margin">%1$s margin</string>
+    <string name="nav_bar_title">Navigation bar</string>
+    <string name="nav_bar_description">Covers the system\'s 3-button navigation bar with your recent apps, a Home button (long press for the task switcher) and a button for the fan. Portrait only; needs 3-button navigation.</string>
+    <string name="nav_bar_enable">Replace the navigation bar</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_fan">Fan</string>
 </resources>

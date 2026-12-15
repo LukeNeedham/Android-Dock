@@ -3,6 +3,7 @@ package com.lukeneedham.androiddock
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
@@ -19,6 +20,9 @@ import com.lukeneedham.common.logger.Logger
  * Places a [CornerTouchView] for each trigger over the chosen corner of the screen, on top of the
  * navigation bar. Each one's position, size and colour come from [DockPrefs]. Touching it opens the sheet, and a long press opens the sheet
  * in its actions mode (Home, Back, Recents, Fan settings).
+ *
+ * Optionally also covers the system's 3-button navigation bar with a [NavBarView] of recent apps,
+ * Home and the fan.
  */
 class DockAccessibilityService : AccessibilityService() {
 
@@ -27,6 +31,7 @@ class DockAccessibilityService : AccessibilityService() {
 
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (DockPrefs.isTriggerKey(key)) syncTriggers()
+        if (key == DockPrefs.NAV_BAR_KEY) syncNavBar()
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -41,6 +46,7 @@ class DockAccessibilityService : AccessibilityService() {
                 "navigationMode=$navMode (0=3-button 1=2-button 2=gesture)",
         )
         syncTriggers()
+        syncNavBar()
         DockPrefs.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
     }
 
@@ -184,13 +190,109 @@ class DockAccessibilityService : AccessibilityService() {
         }
     }
 
+    private var navBar: NavBarView? = null
+
+    /** Whether the bar can stand in for the navigation bar: it must be switched on, with 3-button navigation, upright. */
+    private fun navBarWanted(): Boolean {
+        if (!DockPrefs.getNavBarEnabled(this)) return false
+        val navMode = Settings.Secure.getInt(contentResolver, "navigation_mode", -1)
+        val upright = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+        // -1: the setting does not exist (before Android 10), where navigation is always by buttons.
+        return upright && (navMode == 0 || navMode == -1)
+    }
+
+    /** Adds or removes the navigation bar to match the setting, and keeps the triggers above it. */
+    private fun syncNavBar() {
+        val wm = getSystemService(WindowManager::class.java)
+        val wanted = navBarWanted()
+        if (!wanted) {
+            navBar?.let { wm.removeView(it) }
+            navBar = null
+            return
+        }
+        if (navBar != null) return
+        val id = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        val height = if (id != 0) resources.getDimensionPixelSize(id) else dpToPx(48)
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            height,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).apply { gravity = Gravity.BOTTOM }
+        val bar = NavBarView(this).apply {
+            onHome = { DockActivity.close(haptic = false); performGlobalAction(GLOBAL_ACTION_HOME) }
+            onTaskSwitcher = { DockActivity.close(haptic = false); performGlobalAction(GLOBAL_ACTION_RECENTS) }
+            onFan = ::onNavBarFan
+            onApp = ::onNavBarApp
+        }
+        wm.addView(bar, params)
+        navBar = bar
+        Logger.i("navigation bar added, height=${height}px")
+        // Windows stack in the order they were added, so the triggers are re-added above the bar.
+        removeTriggerViews()
+        syncTriggers()
+        refreshNavBarApps()
+    }
+
+    private fun onNavBarFan() {
+        pressedTrigger = 0
+        openSheet()
+    }
+
+    private fun onNavBarApp(app: RecentApps.App) {
+        DockActivity.close(haptic = false)
+        try {
+            RecentApps.launch(this, app)
+            Logger.i("navigation bar: switching to ${app.packageName}")
+        } catch (e: RuntimeException) {
+            Logger.w("navigation bar: could not switch to ${app.packageName}", e)
+        }
+    }
+
+    private var refreshQueued = false
+
+    /** Reloads the apps on the bar a moment after the last change on screen. */
+    private fun scheduleNavBarRefresh() {
+        if (navBar == null || refreshQueued) return
+        refreshQueued = true
+        handler.postDelayed({
+            refreshQueued = false
+            refreshNavBarApps()
+        }, NAV_BAR_REFRESH_MS)
+    }
+
+    private fun refreshNavBarApps() {
+        if (navBar == null) return
+        Thread {
+            val recents = try {
+                RecentApps.loadRecents(this, NAV_BAR_APPS_MAX, DockPrefs.getSortType(this))
+            } catch (e: RuntimeException) {
+                Logger.w("navigation bar: could not load recent apps", e)
+                return@Thread
+            }
+            val apps = listOfNotNull(recents.current) + recents.others
+            handler.post { navBar?.setApps(apps, recents.current?.packageName) }
+        }.start()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (instance === this) syncNavBar()
+    }
+
     private fun removeTriggerViews() {
         triggerViews.forEach { getSystemService(WindowManager::class.java).removeView(it) }
         triggerViews.clear()
         triggerParams.clear()
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        // Something new came to the front, so the apps on the bar are out of date.
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) scheduleNavBarRefresh()
+    }
 
     override fun onInterrupt() = Unit
 
@@ -199,6 +301,8 @@ class DockAccessibilityService : AccessibilityService() {
         if (instance === this) instance = null
         DockPrefs.prefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
         removeTriggerViews()
+        navBar?.let { getSystemService(WindowManager::class.java).removeView(it) }
+        navBar = null
         return super.onUnbind(intent)
     }
 
@@ -218,5 +322,7 @@ class DockAccessibilityService : AccessibilityService() {
         }
 
         private const val ACTION_DELAY_MS = 350L
+        private const val NAV_BAR_REFRESH_MS = 400L
+        private const val NAV_BAR_APPS_MAX = 12
     }
 }

@@ -69,6 +69,7 @@ internal fun SettingsPage(resumes: Int, navigate: (Route) -> Unit) {
             }
         },
         onSortTypeSelect = viewModel::onSortTypeSelect,
+        onNavBarEnabledChange = viewModel::onNavBarEnabledChange,
         onNavigate = navigate,
     )
 }

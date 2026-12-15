@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -46,6 +48,7 @@ internal fun SettingsPageContent(
     onOpenUsageAccessSettings: () -> Unit,
     onToggleFan: () -> Unit,
     onSortTypeSelect: (DockPrefs.SortType) -> Unit,
+    onNavBarEnabledChange: (Boolean) -> Unit,
     onNavigate: (Route) -> Unit,
 ) {
     var sortMenuOpen by remember { mutableStateOf(false) }
@@ -146,6 +149,20 @@ internal fun SettingsPageContent(
             }
         }
 
+        SectionHeader(R.string.nav_bar_title, R.string.nav_bar_description)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+            Checkbox(
+                checked = state.navBarEnabled,
+                onCheckedChange = onNavBarEnabledChange,
+                colors = CheckboxDefaults.colors(
+                    checkedColor = AppTheme.current.colors.checkboxChecked,
+                    uncheckedColor = AppTheme.current.colors.checkboxUnchecked,
+                    checkmarkColor = AppTheme.current.colors.checkboxCheckmark,
+                ),
+            )
+            Text(stringResource(R.string.nav_bar_enable), color = AppTheme.current.colors.text)
+        }
+
         SectionHeader(R.string.blacklist_title, R.string.blacklist_description)
         AppButton(
             text = stringResource(R.string.blacklist_open, state.hiddenCount),
@@ -208,12 +225,14 @@ private fun Preview() {
                 fan = FanPreviewState(100, 24, 8, DockPrefs.DEFAULT_ROWS, true, SheetGradient.DEFAULT, DockPrefs.Corner.BOTTOM_RIGHT),
                 sortType = DockPrefs.SortType.entries.first(),
                 hiddenCount = 2,
+                navBarEnabled = false,
             ),
             fanOpen = false,
             onOpenAccessibilitySettings = {},
             onOpenUsageAccessSettings = {},
             onToggleFan = {},
             onSortTypeSelect = {},
+            onNavBarEnabledChange = {},
             onNavigate = {},
         )
     }

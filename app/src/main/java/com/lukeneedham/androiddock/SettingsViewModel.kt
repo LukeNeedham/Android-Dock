@@ -33,6 +33,11 @@ internal class SettingsViewModel(
         uiState = uiState.copy(sortType = sortType)
     }
 
+    fun onNavBarEnabledChange(enabled: Boolean) {
+        settings.setNavBarEnabled(enabled)
+        uiState = uiState.copy(navBarEnabled = enabled)
+    }
+
     private fun load(): SettingsUiState {
         return SettingsUiState(
             accessibilityOk = setupStatus.isAccessibilityEnabled(),
@@ -48,6 +53,7 @@ internal class SettingsViewModel(
             ),
             sortType = settings.getSortType(),
             hiddenCount = settings.getBlacklist().size,
+            navBarEnabled = settings.getNavBarEnabled(),
         )
     }
 }

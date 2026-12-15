@@ -27,6 +27,7 @@ private fun SettingsPageScreenshot() {
         ),
         sortType = DockPrefs.SortType.entries.first(),
         hiddenCount = 2,
+        navBarEnabled = true,
     )
     AppTheme(darkTheme = false) {
         SettingsPageContent(
@@ -36,6 +37,7 @@ private fun SettingsPageScreenshot() {
             onOpenUsageAccessSettings = {},
             onToggleFan = {},
             onSortTypeSelect = {},
+            onNavBarEnabledChange = {},
             onNavigate = {},
         )
     }

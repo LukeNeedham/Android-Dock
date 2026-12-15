@@ -37,6 +37,16 @@ actions:
 
 The fan closes first, then the action runs a moment later, so it acts on whatever was underneath.
 
+## Navigation bar
+
+Switch on **Navigation bar** in Fan's settings to cover the system's 3-button navigation bar with Fan's
+own bar: a **Home** button, a button for the **fan**, and a scrolling row of your recent apps (the app you are in
+first, on a faint plate). Tap an app to switch to it. **Long press Home** to open the system task switcher.
+
+It only appears in portrait, with 3-button navigation (not gesture navigation). The trigger stays on top
+of the bar, so move or shrink it in the trigger settings if it covers a button. The bar is the same list as
+the fan, so hidden apps and the app order setting apply to it too.
+
 ## Which apps are listed
 
 Android does not give ordinary apps the list of running apps. Fan builds it from the system's

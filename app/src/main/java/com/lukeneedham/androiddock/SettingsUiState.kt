@@ -12,4 +12,5 @@ internal data class SettingsUiState(
     val fan: FanPreviewState,
     val sortType: DockPrefs.SortType,
     val hiddenCount: Int,
+    val navBarEnabled: Boolean,
 )

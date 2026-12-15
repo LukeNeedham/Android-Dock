@@ -37,6 +37,9 @@ internal class DockSettings(private val context: Context) {
     fun getSortType() = DockPrefs.getSortType(context)
     fun setSortType(sortType: DockPrefs.SortType) = DockPrefs.setSortType(context, sortType)
 
+    fun getNavBarEnabled() = DockPrefs.getNavBarEnabled(context)
+    fun setNavBarEnabled(value: Boolean) = DockPrefs.setNavBarEnabled(context, value)
+
     fun getBlacklist() = DockPrefs.getBlacklist(context)
     fun setBlacklist(packages: Collection<String>) = DockPrefs.setBlacklist(context, packages)
 

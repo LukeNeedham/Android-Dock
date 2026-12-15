@@ -1,3 +1,5 @@
 <resources>
     <color name="ic_launcher_background">#14171C</color>
+    <!-- The bar over the system navigation bar: opaque, so none of the system's buttons show through. -->
+    <color name="nav_bar_background">#FF000000</color>
 </resources>
