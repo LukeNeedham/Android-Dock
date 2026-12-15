@@ -66,6 +66,10 @@ Like all my apps, it follows the shared architecture and conventions (single act
 | [How it works](docs/how-it-works.md) | Architecture: the overlay, the sheet, the recents list |
 | [Development](docs/development.md) | Building, CI, releases, project layout, the debug log |
 
+## Wishlist
+
+What is wanted next is in the [wishlist](https://github.com/LukeNeedham/Android-Dock/tree/main/wishlist), one Markdown file per idea.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
