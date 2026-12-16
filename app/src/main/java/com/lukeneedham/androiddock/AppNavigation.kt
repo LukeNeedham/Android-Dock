@@ -5,7 +5,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
@@ -18,7 +18,7 @@ internal fun AppNavigation(resumes: Int) {
     val backStack = rememberNavBackStack(Route.Settings)
 
     // Until setup is done the app is only the onboarding flow, one page per step.
-    val onboarding = viewModel<OnboardingViewModel>()
+    val onboarding = koinViewModel<OnboardingViewModel>()
     LaunchedEffect(resumes) { onboarding.refresh() }
     if (onboarding.uiState.step != null) {
         OnboardingPage()
