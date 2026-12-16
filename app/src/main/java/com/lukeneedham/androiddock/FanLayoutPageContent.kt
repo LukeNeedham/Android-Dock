@@ -2,7 +2,6 @@ package com.lukeneedham.androiddock
 
 import androidx.compose.material3.Card
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
