@@ -1,8 +1,5 @@
 package com.lukeneedham.androiddock
 
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import org.koin.compose.viewmodel.koinViewModel
@@ -11,6 +8,8 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.lukeneedham.common.ui.navBackTransition
+import com.lukeneedham.common.ui.navForwardTransition
 
 /** Owns the back stack and the [NavDisplay]. Called only by [Root]. */
 @Composable
@@ -28,10 +27,9 @@ internal fun AppNavigation(resumes: Int) {
     NavDisplay(
         backStack = backStack,
         onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
-        // Slide, never fade: a new page enters from the right, and going back reverses it.
-        transitionSpec = { slideInHorizontally { it } togetherWith slideOutHorizontally { -it } },
-        popTransitionSpec = { slideInHorizontally { -it } togetherWith slideOutHorizontally { it } },
-        predictivePopTransitionSpec = { slideInHorizontally { -it } togetherWith slideOutHorizontally { it } },
+        transitionSpec = navForwardTransition(),
+        popTransitionSpec = navBackTransition(),
+        predictivePopTransitionSpec = navBackTransition(),
         entryProvider = { key -> routeEntryProvider(backStack, key, resumes) },
     )
 }
