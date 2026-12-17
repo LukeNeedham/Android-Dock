@@ -2,16 +2,10 @@
 
 ## Updating turns accessibility off (if installed from a file)
 
-An app installed from a downloaded file is "restricted" on Android 13 and newer: every install switches
-its accessibility service off, and you must switch it back on by hand (**Settings > Accessibility > Fan**).
-
-**Fix: install and update Fan through AppHub.** AppHub installs through a `PackageInstaller` session, the
-way an app store does, and accessibility then stays on across updates. Confirmed on a Pixel 5 (Android 14).
-
-**Switching it back on from the app does not work**, even with the adb permission and an update receiver.
-With `WRITE_SECURE_SETTINGS` granted over adb, the write returns success and the system reverts it within
-milliseconds, however often it is retried (also at app start). Do not add the permission, a receiver,
-retries or a warning about it.
+On Android 13+ an app installed from a file is "restricted", and every install switches its accessibility service off
+(**Settings > Accessibility > Fan**). Install and update through AppHub, which installs the way an app store does, and accessibility stays on.
+Switching it back on from the app does not work, even with the adb permission and a receiver. Full explanation and what was tried:
+[accessibility.md in ci-workflows](https://github.com/LukeNeedham/ci-workflows/blob/main/docs/accessibility.md).
 
 ## Android versions
 
