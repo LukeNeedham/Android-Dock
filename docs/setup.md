@@ -35,5 +35,6 @@ it stays with Fan. See [Customising](customising.md).
 
 ## After an update
 
-Android switches the accessibility service off on every install. Switch it back on in Settings >
-Accessibility > Fan. See [Known limitations](known-limitations.md).
+Update Fan through AppHub and accessibility stays on. An update installed from a downloaded file
+switches it off; switch it back on in Settings > Accessibility > Fan. See
+[Known limitations](known-limitations.md).

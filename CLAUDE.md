@@ -1,13 +1,11 @@
 # Notes for Claude
 
-## Accessibility is switched off by every update; this is accepted
+## Accessibility stays on if Fan is installed through AppHub
 
-After each install of an updated APK, Android turns the accessibility service off and the user
-re-enables it by hand. Do not try to fix this. It was tried and failed: re-enabling from the app
-with `WRITE_SECURE_SETTINGS` (granted over adb) is reverted by the system within milliseconds,
-however often it is retried. Details are in docs/known-limitations.md. Do not re-add the
-update receiver, the adb grant, retries or an auto-enable. If the user reports that accessibility is
-off after an update, that is expected: tell them to switch it back on.
+Do NOT try to switch accessibility back on from the app after an update: it was tried with the adb permission, a receiver, retries and an
+app-start restore, and the system reverted every write. The cause is the install method (a file install is "restricted" on Android 13+; a
+`PackageInstaller` session install through AppHub is not). Do not add the permission, a receiver, retries, an auto-enable or a warning. If
+accessibility is off after an update, Fan was installed from a file: install through AppHub. Details: [ci-workflows docs/accessibility.md](https://github.com/LukeNeedham/ci-workflows/blob/main/docs/accessibility.md).
 
 ## Conventions
 

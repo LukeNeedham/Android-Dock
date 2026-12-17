@@ -36,7 +36,7 @@ background gradient, and which apps never appear.
 2. Open **Fan** once. It walks you through two permissions: the **accessibility service** (to see taps on the trigger) and **usage access** (to know which apps you used recently).
 3. Customise the fan and trigger to your heart's content.
 4. Tap the trigger in the corner of your screen to open your fan!
-5. **After every update, switch accessibility back on** (Settings > Accessibility > Fan). Android turns it off on each install and it cannot be fixed from inside the app. See [Known limitations](docs/known-limitations.md).
+5. Update Fan through AppHub: it installs the way an app store does, so accessibility stays on. An update installed from a downloaded file switches accessibility off, and the app cannot switch it back on itself (see [Known limitations](docs/known-limitations.md)); switch it on in Settings > Accessibility > Fan.
 
 Requires Android 6.0 (API 23) or newer.
 
@@ -62,7 +62,7 @@ Like all my apps, it follows the shared architecture and conventions (single act
 | [Setup](docs/setup.md) | Installing, the two permissions, restricted settings, gesture navigation |
 | [Using Fan](docs/using-fan.md) | The fan, the actions mode, double tap, how the recents list is chosen |
 | [Customising](docs/customising.md) | Corner, trigger, fan layout, colours, hidden apps |
-| [Known limitations](docs/known-limitations.md) | Accessibility reset on update, older Android versions, Google Play |
+| [Known limitations](docs/known-limitations.md) | Accessibility after an update, older Android versions, Google Play |
 | [How it works](docs/how-it-works.md) | Architecture: the overlay, the sheet, the recents list |
 | [Development](docs/development.md) | Building, CI, releases, project layout, the debug log |
 
