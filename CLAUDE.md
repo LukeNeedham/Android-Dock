@@ -16,7 +16,7 @@ accessibility is off after an update, Fan was installed from a file: install thr
 - `Root` (called only by `MainActivity`) wraps its Compose content in `ProvideDebugSettings` (the library's single provider of debug
   composition locals). Keep it wrapped, even though no debug setting is read yet, so a setting added to the library
   later reaches the app with only a version bump.
-- Theme: the UI reads `AppTheme.current` only, never `MaterialTheme`. `AppColors` (in `AppTheme.kt`) names a colour
+- Theme: the UI reads `AppTheme.current` only, never `MaterialTheme`. `AppThemeValues.Colors` (in `AppThemeValues.kt`; light and dark are `LightColors.kt` and `DarkColors.kt`, the typeface is `AppTheme.current.typefaces.body`) names a colour
   per use, so a new use gets a new name there instead of borrowing a generic slot. Buttons are `AppButton` and
   `AppIconButton` in one of three `AppButtonStyle`s (Primary, Secondary, Text), each with one set of colours and
   a 48dp minimum size; do not add a one-off button. Everything else is a plain Material component with no app
