@@ -1,0 +1,9 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24of7Nv1ZrmzeAA3bW",
+  "description": "The preview in `AppButton.kt` is renamed from `AppButtonsPreview` to `private fun Preview()` with a block body, which the `conventions` job's `preview-naming` rule requires. It renders the same.\n\nPreview only: nothing changes in the app.",
+  "testing": [
+    "Nothing in the installed app changes, because only the preview in Android Studio is touched: check that the `conventions` job of this PR passes.",
+    "Open `AppButton.kt` in Android Studio and check that the `Preview` shows every button style in light and dark."
+  ]
+}

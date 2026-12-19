@@ -97,18 +97,20 @@ internal fun AppIconButton(
 
 @Preview(showBackground = true)
 @Composable
-private fun AppButtonsPreview() = Row {
-    listOf(true, false).forEach { dark ->
-        AppTheme(darkTheme = dark) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.background(AppTheme.current.colors.background).padding(16.dp),
-            ) {
-                AppButtonStyle.entries.forEach { style ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        AppButton(text = style.name, onClick = {}, style = style)
-                        AppButton(text = "Disabled", onClick = {}, style = style, enabled = false)
-                        AppIconButton(R.drawable.ic_add, contentDescription = "Add", onClick = {}, style = style)
+private fun Preview() {
+    Row {
+        listOf(true, false).forEach { dark ->
+            AppTheme(darkTheme = dark) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.background(AppTheme.current.colors.background).padding(16.dp),
+                ) {
+                    AppButtonStyle.entries.forEach { style ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            AppButton(text = style.name, onClick = {}, style = style)
+                            AppButton(text = "Disabled", onClick = {}, style = style, enabled = false)
+                            AppIconButton(R.drawable.ic_add, contentDescription = "Add", onClick = {}, style = style)
+                        }
                     }
                 }
             }
