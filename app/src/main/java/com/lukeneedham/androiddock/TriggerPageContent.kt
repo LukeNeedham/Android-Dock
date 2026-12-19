@@ -60,7 +60,7 @@ internal fun TriggerPageContent(
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp),
         ) {
-            Text(stringResource(R.string.position_description), fontSize = 14.sp, lineHeight = 20.sp, color = AppTheme.current.colors.text)
+            Text(stringResource(R.string.position_description), fontSize = 14.sp, lineHeight = 20.sp, color = AppTheme.current.colors.textPrimary)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -119,7 +119,7 @@ internal fun SettingSlider(label: String, value: Int, min: Int, max: Int, onChan
     Text(
         label,
         modifier = Modifier.padding(top = 16.dp),
-        color = AppTheme.current.colors.text,
+        color = AppTheme.current.colors.textPrimary,
     )
     Slider(
         value = value.toFloat(),
@@ -140,7 +140,7 @@ internal fun ColorSettingRow(argb: Int, label: Int, onChange: (Int) -> Unit) {
             .clickable { open = true }
             .padding(top = 16.dp),
     ) {
-        Text(stringResource(label), modifier = Modifier.weight(1f), color = AppTheme.current.colors.text)
+        Text(stringResource(label), modifier = Modifier.weight(1f), color = AppTheme.current.colors.textPrimary)
         ColorSwatch(argb, Modifier.width(72.dp).height(32.dp))
     }
     if (open) {

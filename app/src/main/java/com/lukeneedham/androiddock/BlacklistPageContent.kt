@@ -70,7 +70,7 @@ internal fun BlacklistPageContent(
             Text(
                 stringResource(R.string.blacklist_description),
                 fontSize = 14.sp, lineHeight = 20.sp,
-                color = AppTheme.current.colors.secondaryText,
+                color = AppTheme.current.colors.textSecondary,
                 modifier = Modifier.padding(bottom = 16.dp),
             )
             BlacklistEditor(state, onRemove, onAdd, onPickerOpen)
@@ -87,7 +87,7 @@ private fun AppRow(app: AppEntry, modifier: Modifier = Modifier, trailing: @Comp
         } else {
             Spacer(Modifier.size(36.dp))
         }
-        Text(app.label, modifier = Modifier.weight(1f).padding(start = 12.dp), color = AppTheme.current.colors.text)
+        Text(app.label, modifier = Modifier.weight(1f).padding(start = 12.dp), color = AppTheme.current.colors.textPrimary)
         trailing()
     }
 }
@@ -102,7 +102,7 @@ private fun BlacklistEditor(state: BlacklistUiState, onRemove: (String) -> Unit,
         Text(
             stringResource(R.string.blacklist_empty),
             fontSize = 14.sp, lineHeight = 20.sp,
-            color = AppTheme.current.colors.secondaryText,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.padding(vertical = 8.dp),
         )
     }
@@ -147,16 +147,16 @@ private fun AppPickerSheet(apps: List<AppEntry>?, exclude: Set<String>, onPick: 
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = colors.bottomSheet,
-        contentColor = colors.text,
+        contentColor = colors.textPrimary,
         tonalElevation = 0.dp,
         scrimColor = colors.scrim,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.outline) },
+        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.border) },
     ) {
         Text(
             stringResource(R.string.blacklist_pick_title),
             fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(horizontal = 24.dp),
-            color = AppTheme.current.colors.text,
+            color = AppTheme.current.colors.textPrimary,
         )
         var query by remember { mutableStateOf("") }
         OutlinedTextField(
@@ -167,8 +167,8 @@ private fun AppPickerSheet(apps: List<AppEntry>?, exclude: Set<String>, onPick: 
             shape = RoundedCornerShape(12.dp),
             textStyle = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = colors.text,
-                unfocusedTextColor = colors.text,
+                focusedTextColor = colors.textPrimary,
+                unfocusedTextColor = colors.textPrimary,
                 focusedBorderColor = colors.fieldFocusedBorder,
                 unfocusedBorderColor = colors.fieldBorder,
                 focusedLabelColor = colors.fieldLabel,

@@ -26,14 +26,14 @@ class AppButtonColors(
 class AppColors(
     /** The page behind everything, and the text on it. */
     val background: Color,
-    val text: Color,
+    val textPrimary: Color,
     /** Descriptions and hints. */
-    val secondaryText: Color,
+    val textSecondary: Color,
     /** Borders and dividers. */
-    val outline: Color,
+    val border: Color,
 
     val statusOk: Color,
-    val statusError: Color,
+    val failed: Color,
     val warning: Color,
 
     /** The panels that hold the fan layout controls. */
@@ -99,11 +99,11 @@ private fun button(background: Color, content: Color, disabledContentAlpha: Floa
 
 private val DarkColors = AppColors(
     background = Color(0xFF141218),
-    text = Paper,
-    secondaryText = Color(0xFFCAC4D0),
-    outline = Color(0xFF938F99),
+    textPrimary = Paper,
+    textSecondary = Color(0xFFCAC4D0),
+    border = Color(0xFF938F99),
     statusOk = Color(0xFF81C784),
-    statusError = Color(0xFFF2B8B5),
+    failed = Color(0xFFF2B8B5),
     warning = Color(0xFFFFB74D),
     card = Color(0xFF211F26),
     banner = Color(0xFF4A4458),
@@ -131,11 +131,11 @@ private val DarkColors = AppColors(
 
 private val LightColors = AppColors(
     background = Color(0xFFFEF7FF),
-    text = Ink,
-    secondaryText = Color(0xFF49454F),
-    outline = Color(0xFF79747E),
+    textPrimary = Ink,
+    textSecondary = Color(0xFF49454F),
+    border = Color(0xFF79747E),
     statusOk = Color(0xFF2E7D32),
-    statusError = Color(0xFFB3261C),
+    failed = Color(0xFFB3261C),
     warning = Color(0xFF8D6E00),
     card = Color(0xFFF3EDF7),
     banner = Color(0xFFE8DEF8),
@@ -180,13 +180,13 @@ object AppTheme {
 /** What the shared library's debug pages are drawn with, taken from the app's theme. */
 fun AppThemeValues.toDebugTheme() = DebugTheme(
     background = colors.background,
-    onBackground = colors.text,
+    onBackground = colors.textPrimary,
     surface = colors.card,
-    onSurface = colors.text,
+    onSurface = colors.textPrimary,
     primary = colors.primaryButton.background,
     onPrimary = colors.primaryButton.content,
-    outline = colors.outline,
-    error = colors.statusError,
+    outline = colors.border,
+    error = colors.failed,
     warning = colors.warning,
     fontFamily = fontFamily,
 )

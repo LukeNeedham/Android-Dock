@@ -108,7 +108,7 @@ private fun OnboardingStepContent(
     when (step) {
         OnboardingStep.Intro -> IntroPage(onNext)
         OnboardingStep.Accessibility -> StepPage(step, R.string.step_accessibility_title) {
-            Text(stringResource(R.string.step_accessibility_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.text)
+            Text(stringResource(R.string.step_accessibility_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.textPrimary)
             AppButton(
                 text = stringResource(R.string.step_accessibility_action),
                 style = AppButtonStyle.Primary,
@@ -118,7 +118,7 @@ private fun OnboardingStepContent(
             Text(
                 stringResource(R.string.step_accessibility_hint),
                 fontSize = 14.sp, lineHeight = 20.sp,
-                color = AppTheme.current.colors.secondaryText,
+                color = AppTheme.current.colors.textSecondary,
                 modifier = Modifier.padding(top = 24.dp),
             )
             AppButton(
@@ -129,7 +129,7 @@ private fun OnboardingStepContent(
             )
         }
         OnboardingStep.UsageAccess -> StepPage(step, R.string.step_usage_title) {
-            Text(stringResource(R.string.step_usage_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.text)
+            Text(stringResource(R.string.step_usage_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.textPrimary)
             AppButton(
                 text = stringResource(R.string.step_usage_action),
                 style = AppButtonStyle.Primary,
@@ -140,23 +140,23 @@ private fun OnboardingStepContent(
         OnboardingStep.OpenFan -> {
             StepPage(step, R.string.step_open_title) {
                 val cornerName = stringResource(corner.label).lowercase()
-                Text(stringResource(R.string.step_open_description, cornerName), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.step_open_description, cornerName), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.textPrimary)
                 AppButton(text = stringResource(R.string.onboarding_skip), style = AppButtonStyle.Text, onClick = onSkipTrial, modifier = Modifier.fillMaxWidth().padding(top = 24.dp))
             }
         }
         OnboardingStep.CloseFan -> {
             StepPage(step, R.string.step_close_title) {
-                Text(stringResource(R.string.step_close_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.step_close_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.textPrimary)
             }
         }
         OnboardingStep.Done -> StepPage(step, R.string.step_done_title) {
-            Text(stringResource(R.string.step_done_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.text)
+            Text(stringResource(R.string.step_done_description), fontSize = 16.sp, lineHeight = 24.sp, color = AppTheme.current.colors.textPrimary)
             listOf(
                 R.string.position_title,
                 R.string.fan_layout_title,
                 R.string.bg_title,
                 R.string.blacklist_title,
-            ).forEach { Text("•  " + stringResource(it), modifier = Modifier.padding(top = 8.dp, start = 8.dp), color = AppTheme.current.colors.text) }
+            ).forEach { Text("•  " + stringResource(it), modifier = Modifier.padding(top = 8.dp, start = 8.dp), color = AppTheme.current.colors.textPrimary) }
             AppButton(text = stringResource(R.string.onboarding_finish), style = AppButtonStyle.Primary, onClick = onNext, modifier = Modifier.fillMaxWidth().padding(top = 32.dp))
         }
     }
@@ -201,7 +201,7 @@ private fun StepPage(step: OnboardingStep, title: Int, content: @Composable () -
                 stringResource(title),
                 fontSize = 24.sp, lineHeight = 32.sp,
                 modifier = Modifier.padding(bottom = 8.dp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.textPrimary,
             )
             content()
             NavBarSpacer()
@@ -223,12 +223,12 @@ private fun IntroPage(onStart: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 32.dp),
         ) {
-            Text(stringResource(R.string.intro_title), fontSize = 32.sp, lineHeight = 40.sp, color = AppTheme.current.colors.text)
+            Text(stringResource(R.string.intro_title), fontSize = 32.sp, lineHeight = 40.sp, color = AppTheme.current.colors.textPrimary)
             Text(
                 stringResource(R.string.intro_summary),
                 fontSize = 16.sp, lineHeight = 24.sp,
                 modifier = Modifier.padding(top = 12.dp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.textPrimary,
             )
             IntroPoint(R.string.intro_point_tap_title, R.string.intro_point_tap_body)
             IntroPoint(R.string.intro_point_pick_title, R.string.intro_point_pick_body)
@@ -238,7 +238,7 @@ private fun IntroPage(onStart: () -> Unit) {
             Text(
                 stringResource(R.string.intro_setup_note),
                 fontSize = 14.sp, lineHeight = 20.sp,
-                color = AppTheme.current.colors.secondaryText,
+                color = AppTheme.current.colors.textSecondary,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
             AppButton(text = stringResource(R.string.intro_start), style = AppButtonStyle.Primary, onClick = onStart, modifier = Modifier.fillMaxWidth())
@@ -249,11 +249,11 @@ private fun IntroPage(onStart: () -> Unit) {
 @Composable
 private fun IntroPoint(title: Int, body: Int) {
     Column(modifier = Modifier.padding(top = 28.dp)) {
-        Text(stringResource(title), fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium, color = AppTheme.current.colors.text)
+        Text(stringResource(title), fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium, color = AppTheme.current.colors.textPrimary)
         Text(
             stringResource(body),
             fontSize = 14.sp, lineHeight = 20.sp,
-            color = AppTheme.current.colors.secondaryText,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.padding(top = 4.dp),
         )
     }

@@ -97,7 +97,7 @@ internal fun CornerPicker(selected: DockPrefs.Corner, onSelect: (DockPrefs.Corne
             .padding(top = 8.dp)
             .fillMaxWidth()
             .height(140.dp)
-            .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
+            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
             .padding(6.dp),
     ) {
         // Each corner's whole quarter of the box is the click area; the button drawn in it stays small.
@@ -110,7 +110,7 @@ internal fun CornerPicker(selected: DockPrefs.Corner, onSelect: (DockPrefs.Corne
                     val isSelected = corner == selected
                     val shape = RoundedCornerShape(8.dp)
                     val selectedColors = colors.primaryButton
-                    val content = if (isSelected) selectedColors.content else colors.text
+                    val content = if (isSelected) selectedColors.content else colors.textPrimary
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -155,14 +155,14 @@ internal fun SectionHeader(title: Int, description: Int?) {
         stringResource(title),
         fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(top = 24.dp),
-        color = AppTheme.current.colors.text,
+        color = AppTheme.current.colors.textPrimary,
     )
     if (description != null) {
         Text(
             stringResource(description),
             fontSize = 14.sp, lineHeight = 20.sp,
             modifier = Modifier.padding(top = 4.dp),
-            color = AppTheme.current.colors.text,
+            color = AppTheme.current.colors.textPrimary,
         )
     }
 }
@@ -184,13 +184,13 @@ internal fun ColorPickerSheet(title: Int, argb: Int, onChange: (Int) -> Unit, on
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = colors.bottomSheet,
-        contentColor = colors.text,
+        contentColor = colors.textPrimary,
         tonalElevation = 0.dp,
         scrimColor = colors.scrim,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.outline) },
+        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.border) },
     ) {
         Column(modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-            Text(stringResource(title), fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium, color = AppTheme.current.colors.text)
+            Text(stringResource(title), fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium, color = AppTheme.current.colors.textPrimary)
             ColorSwatch(argb, Modifier.padding(top = 8.dp).fillMaxWidth().height(40.dp))
             ColorSliders(argb, onChange)
         }
@@ -207,7 +207,7 @@ internal fun ColorSliders(argb: Int, onChange: (Int) -> Unit) {
         R.string.color_blue to 0,
     ).forEach { (name, shift) ->
         val value = (argb ushr shift) and 0xFF
-        Text(stringResource(name, value), modifier = Modifier.padding(top = 8.dp), color = AppTheme.current.colors.text)
+        Text(stringResource(name, value), modifier = Modifier.padding(top = 8.dp), color = AppTheme.current.colors.textPrimary)
         Slider(
             value = value.toFloat(),
             onValueChange = { onChange((argb and (0xFF shl shift).inv()) or (it.toInt() shl shift)) },
