@@ -109,7 +109,7 @@ internal fun CornerPicker(selected: DockPrefs.Corner, onSelect: (DockPrefs.Corne
                 line.forEach { corner ->
                     val isSelected = corner == selected
                     val shape = RoundedCornerShape(8.dp)
-                    val selectedColors = colors.primaryButton
+                    val selectedColors = colors.button.primary
                     val content = if (isSelected) selectedColors.content else colors.text.primary
                     Box(
                         modifier = Modifier

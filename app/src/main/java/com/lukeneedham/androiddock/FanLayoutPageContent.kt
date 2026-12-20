@@ -254,7 +254,7 @@ internal fun FanPreview(
         // Whatever is selected is highlighted the same way as a ring: the preview's background with
         // a translucent white over it.
         val highlight = Color.White.copy(alpha = 0.2f)
-        val addColors = AppTheme.current.colors.primaryButton
+        val addColors = AppTheme.current.colors.button.primary
         // The rings are centred on the corner moved in by the padding, but the background is
         // centred on the corner itself, and reaches far enough to hold the outermost ring.
         val backgroundDp = radiusDp + hypot(sidePad.toFloat(), bottomPad.toFloat())
@@ -439,7 +439,7 @@ internal fun FanPreview(
  */
 @Composable
 private fun MarginBar(label: String, selected: Boolean, vertical: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val colors = AppTheme.current.colors.button(if (selected) AppButtonStyle.Primary else AppButtonStyle.Secondary)
+    val colors = AppTheme.current.colors.button.forStyle(if (selected) AppButtonStyle.Primary else AppButtonStyle.Secondary)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
