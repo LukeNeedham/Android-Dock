@@ -43,7 +43,9 @@ internal val DarkColors = AppThemeValues.Colors(
     ),
     previewBackground = Color(0xFF49454F),
     accent = Color.White,
-    primaryButton = buttonColors(Color.White, Color.Black, disabledContentAlpha = 0.5f),
-    secondaryButton = buttonColors(Color(0xFF49454F), Paper, disabledContentAlpha = 0.38f),
-    textButton = buttonColors(Color.Transparent, Paper, disabledContentAlpha = 0.38f),
+    button = AppThemeValues.Colors.Button(
+        primary = AppThemeValues.Colors.Button.Style.from(Color.White, Color.Black, disabledContentAlpha = 0.5f),
+        secondary = AppThemeValues.Colors.Button.Style.from(Color(0xFF49454F), Paper, disabledContentAlpha = 0.38f),
+        text = AppThemeValues.Colors.Button.Style.from(Color.Transparent, Paper, disabledContentAlpha = 0.38f),
+    ),
 )

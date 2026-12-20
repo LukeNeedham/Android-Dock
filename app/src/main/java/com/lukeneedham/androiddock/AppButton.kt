@@ -43,7 +43,7 @@ internal fun AppButton(
     leadingIcon: Int? = null,
     trailingIcon: Int? = null,
 ) {
-    val colors = AppTheme.current.colors.button(style)
+    val colors = AppTheme.current.colors.button.of(style)
     val content = if (enabled) colors.content else colors.disabledContent
     Row(
         modifier = modifier
@@ -78,7 +78,7 @@ internal fun AppIconButton(
     style: AppButtonStyle = AppButtonStyle.Text,
     enabled: Boolean = true,
 ) {
-    val colors = AppTheme.current.colors.button(style)
+    val colors = AppTheme.current.colors.button.of(style)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
