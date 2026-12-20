@@ -439,7 +439,7 @@ internal fun FanPreview(
  */
 @Composable
 private fun MarginBar(label: String, selected: Boolean, vertical: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val colors = AppTheme.current.colors.button.of(if (selected) AppButtonStyle.Primary else AppButtonStyle.Secondary)
+    val colors = AppTheme.current.colors.button.forStyle(if (selected) AppButtonStyle.Primary else AppButtonStyle.Secondary)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier

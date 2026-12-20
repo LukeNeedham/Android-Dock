@@ -50,12 +50,6 @@ class AppThemeValues(
             /** A quiet action with no fill. */
             val text: Style,
         ) {
-            fun of(style: AppButtonStyle): Style = when (style) {
-                AppButtonStyle.Primary -> primary
-                AppButtonStyle.Secondary -> secondary
-                AppButtonStyle.Text -> text
-            }
-
             /** The colours of one button style; the same four apply to every button of that style. */
             @Immutable
             data class Style(
@@ -63,17 +57,7 @@ class AppThemeValues(
                 val content: Color,
                 val disabledBackground: Color,
                 val disabledContent: Color,
-            ) {
-                companion object {
-                    /** A style from its [background] and [content]; the disabled colours follow from them and the given alphas. */
-                    fun from(background: Color, content: Color, disabledContentAlpha: Float, disabledBackgroundAlpha: Float = 0.3f) = Style(
-                        background = background,
-                        content = content,
-                        disabledBackground = background.copy(alpha = background.alpha * disabledBackgroundAlpha),
-                        disabledContent = content.copy(alpha = disabledContentAlpha),
-                    )
-                }
-            }
+            )
         }
 
         @Immutable
