@@ -6,12 +6,16 @@ private val Paper = Color(0xFFE6E0E9)
 
 internal val DarkColors = AppThemeValues.Colors(
     background = Color(0xFF141218),
-    textPrimary = Paper,
-    textSecondary = Color(0xFFCAC4D0),
+    text = AppThemeValues.Colors.Text(
+        primary = Paper,
+        secondary = Color(0xFFCAC4D0),
+    ),
     border = Color(0xFF938F99),
-    statusOk = Color(0xFF81C784),
-    failed = Color(0xFFF2B8B5),
-    warning = Color(0xFFFFB74D),
+    status = AppThemeValues.Colors.Status(
+        ok = Color(0xFF81C784),
+        failed = Color(0xFFF2B8B5),
+        warning = Color(0xFFFFB74D),
+    ),
     card = Color(0xFF211F26),
     banner = Color(0xFF4A4458),
     bannerText = Color(0xFFE8DEF8),

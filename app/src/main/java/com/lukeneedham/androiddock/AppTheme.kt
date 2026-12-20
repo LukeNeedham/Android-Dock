@@ -27,13 +27,13 @@ object AppTheme {
 /** What the shared library's debug pages are drawn with, taken from the app's theme. */
 fun AppThemeValues.toDebugTheme() = DebugTheme(
     background = colors.background,
-    onBackground = colors.textPrimary,
+    onBackground = colors.text.primary,
     surface = colors.card,
-    onSurface = colors.textPrimary,
+    onSurface = colors.text.primary,
     primary = colors.primaryButton.background,
     onPrimary = colors.primaryButton.content,
     outline = colors.border,
-    error = colors.failed,
-    warning = colors.warning,
+    error = colors.status.failed,
+    warning = colors.status.warning,
     fontFamily = typefaces.body,
 )

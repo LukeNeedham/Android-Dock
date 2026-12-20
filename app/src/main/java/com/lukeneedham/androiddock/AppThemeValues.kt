@@ -21,16 +21,10 @@ class AppThemeValues(
     class Colors(
         /** The page behind everything, and the text on it. */
         val background: Color,
-        val textPrimary: Color,
-        /** Descriptions and hints. */
-        val textSecondary: Color,
+        val text: Text,
         /** Borders and dividers. */
         val border: Color,
-
-        val statusOk: Color,
-        val failed: Color,
-        val warning: Color,
-
+        val status: Status,
         /** The panels that hold the fan layout controls. */
         val card: Color,
         /** The onboarding banner, and its text. */
@@ -40,26 +34,21 @@ class AppThemeValues(
         val menu: Color,
         /** Dims the page behind a bottom sheet. */
         val scrim: Color,
-
         val fieldBorder: Color,
         val fieldFocusedBorder: Color,
         val fieldLabel: Color,
-
         val sliderThumb: Color,
         val sliderActiveTrack: Color,
         val sliderInactiveTrack: Color,
         val sliderActiveTick: Color,
         val sliderInactiveTick: Color,
-
         val checkboxChecked: Color,
         val checkboxCheckmark: Color,
         val checkboxUnchecked: Color,
-
         /** Behind the fan in the layout preview and its thumbnail. */
         val previewBackground: Color,
         /** The handles and spinner that mark what is selected or loading. */
         val accent: Color,
-
         /** The main action on a page, and a selected choice. */
         val primaryButton: AppButtonColors,
         /** Everything else that can be pressed, and an unselected choice. */
@@ -67,6 +56,20 @@ class AppThemeValues(
         /** A quiet action with no fill. */
         val textButton: AppButtonColors,
     ) {
+        @Immutable
+        data class Text(
+            val primary: Color,
+            /** Descriptions and hints. */
+            val secondary: Color,
+        )
+
+        @Immutable
+        data class Status(
+            val ok: Color,
+            val failed: Color,
+            val warning: Color,
+        )
+
         fun button(style: AppButtonStyle): AppButtonColors = when (style) {
             AppButtonStyle.Primary -> primaryButton
             AppButtonStyle.Secondary -> secondaryButton

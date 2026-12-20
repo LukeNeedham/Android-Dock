@@ -73,7 +73,7 @@ internal fun SubPage(
                     modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
                 )
             }
-            Text(stringResource(title), fontSize = 22.sp, lineHeight = 28.sp, color = AppTheme.current.colors.textPrimary)
+            Text(stringResource(title), fontSize = 22.sp, lineHeight = 28.sp, color = AppTheme.current.colors.text.primary)
         }
         CompositionLocalProvider(LocalFooterShown provides hasFooter) { content() }
         if (footer != null) Column(modifier = Modifier.navigationBarsPadding()) { footer() }
