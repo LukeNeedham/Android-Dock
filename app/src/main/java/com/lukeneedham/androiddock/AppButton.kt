@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** The few looks a button can have. Every button of a style has the same colours, from [AppColors]. */
+/** The few looks a button can have. Every button of a style has the same colours, from [AppThemeValues.Colors]. */
 enum class AppButtonStyle { Primary, Secondary, Text }
 
 /** The smallest accessible touch target: every button is at least this tall. */

@@ -62,7 +62,7 @@ internal fun FanBackgroundPageContent(
                 stringResource(R.string.stop_title, index + 1, stops.size, (stop.position * 100).roundToInt()),
                 fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(top = 16.dp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.text.primary,
             )
             ColorSliders(stop.color) { color ->
                 onChange(stops.mapIndexed { i, s -> if (i == index) s.copy(color = color) else s })

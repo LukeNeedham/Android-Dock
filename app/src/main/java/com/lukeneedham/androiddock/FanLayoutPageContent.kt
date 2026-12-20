@@ -160,7 +160,7 @@ private val CARD_SHAPE = RoundedCornerShape(12.dp)
 
 /** The colours of the panels that hold the controls for the selected part. */
 @Composable
-private fun cardColors() = AppTheme.current.colors.let { CardDefaults.cardColors(containerColor = it.card, contentColor = it.text) }
+private fun cardColors() = AppTheme.current.colors.let { CardDefaults.cardColors(containerColor = it.card, contentColor = it.text.primary) }
 
 /** How thick the bars for the margins are, beside the preview. */
 private val MARGIN_BAR = 50.dp
@@ -483,7 +483,7 @@ private fun RowsEditor(
         Card(modifier = Modifier.fillMaxWidth().padding(top = 12.dp), shape = CARD_SHAPE, colors = cardColors()) {
             Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
                 val pad = if (bottom) state.bottomPad else state.sidePad
-                Text(stringResource(R.string.slider_padding, pad), modifier = Modifier.padding(top = 12.dp), color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.slider_padding, pad), modifier = Modifier.padding(top = 12.dp), color = AppTheme.current.colors.text.primary)
                 Slider(
                     value = pad.toFloat(),
                     onValueChange = { if (bottom) onBottomPad(it.toInt()) else onSidePad(it.toInt()) },
@@ -501,14 +501,14 @@ private fun RowsEditor(
                         checked = state.showCurrent,
                         onCheckedChange = onShowCurrent,
                         colors = CheckboxDefaults.colors(
-                            checkedColor = AppTheme.current.colors.checkboxChecked,
-                            uncheckedColor = AppTheme.current.colors.checkboxUnchecked,
-                            checkmarkColor = AppTheme.current.colors.checkboxCheckmark,
+                            checkedColor = AppTheme.current.colors.checkbox.checked,
+                            uncheckedColor = AppTheme.current.colors.checkbox.unchecked,
+                            checkmarkColor = AppTheme.current.colors.checkbox.checkmark,
                         ),
                     )
-                    Text(stringResource(R.string.row_show_current), color = AppTheme.current.colors.text)
+                    Text(stringResource(R.string.row_show_current), color = AppTheme.current.colors.text.primary)
                 }
-                Text(stringResource(R.string.row_width, state.currentWidth), color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.row_width, state.currentWidth), color = AppTheme.current.colors.text.primary)
                 Slider(
                     value = state.currentWidth.toFloat(),
                     onValueChange = { onCurrentWidth(it.toInt()) },
@@ -523,7 +523,7 @@ private fun RowsEditor(
         Card(modifier = Modifier.fillMaxWidth().padding(top = 12.dp), shape = CARD_SHAPE, colors = cardColors()) {
             Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
                 Spacer(Modifier.height(12.dp))
-                Text(stringResource(R.string.row_count, row.count), color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.row_count, row.count), color = AppTheme.current.colors.text.primary)
                 Slider(
                     value = row.count.toFloat(),
                     onValueChange = {
@@ -534,7 +534,7 @@ private fun RowsEditor(
                     steps = DockPrefs.ROW_COUNT_MAX - DockPrefs.ROW_COUNT_MIN - 1,
                     colors = appSliderColors(),
                 )
-                Text(stringResource(R.string.row_width, row.widthDp), color = AppTheme.current.colors.text)
+                Text(stringResource(R.string.row_width, row.widthDp), color = AppTheme.current.colors.text.primary)
                 Slider(
                     value = row.widthDp.toFloat(),
                     onValueChange = { onRowWidth(index, it.toInt()) },

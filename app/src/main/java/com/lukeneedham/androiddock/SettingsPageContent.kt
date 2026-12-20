@@ -54,7 +54,7 @@ internal fun SettingsPageContent(
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
-        Text(stringResource(R.string.settings_title), fontSize = 28.sp, lineHeight = 36.sp, color = AppTheme.current.colors.text)
+        Text(stringResource(R.string.settings_title), fontSize = 28.sp, lineHeight = 36.sp, color = AppTheme.current.colors.text.primary)
         PermissionStatus(
             title = R.string.status_accessibility_title,
             ok = state.accessibilityOk,
@@ -135,7 +135,7 @@ internal fun SettingsPageContent(
             ) {
                 DockPrefs.SortType.entries.forEach { option ->
                     DropdownMenuItem(
-                        text = { Text(stringResource(option.label), color = AppTheme.current.colors.text) },
+                        text = { Text(stringResource(option.label), color = AppTheme.current.colors.text.primary) },
                         onClick = {
                             onSortTypeSelect(option)
                             sortMenuOpen = false
@@ -179,18 +179,18 @@ private fun PermissionStatus(title: Int, ok: Boolean, onOpen: () -> Unit) {
         stringResource(title),
         fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(top = 24.dp),
-        color = AppTheme.current.colors.text,
+        color = AppTheme.current.colors.text.primary,
     )
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Icon(
             painterResource(if (ok) R.drawable.ic_check else R.drawable.ic_close),
             contentDescription = null,
-            tint = if (ok) AppTheme.current.colors.statusOk else AppTheme.current.colors.statusError,
+            tint = if (ok) AppTheme.current.colors.status.ok else AppTheme.current.colors.status.failed,
         )
         Text(
             stringResource(if (ok) R.string.status_completed else R.string.status_not_completed),
             modifier = Modifier.weight(1f).padding(start = 8.dp),
-            color = AppTheme.current.colors.text,
+            color = AppTheme.current.colors.text.primary,
         )
         AppButton(text = stringResource(R.string.status_open), style = AppButtonStyle.Text, onClick = onOpen)
     }
