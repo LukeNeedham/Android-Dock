@@ -501,9 +501,9 @@ private fun RowsEditor(
                         checked = state.showCurrent,
                         onCheckedChange = onShowCurrent,
                         colors = CheckboxDefaults.colors(
-                            checkedColor = AppTheme.current.colors.checkboxChecked,
-                            uncheckedColor = AppTheme.current.colors.checkboxUnchecked,
-                            checkmarkColor = AppTheme.current.colors.checkboxCheckmark,
+                            checkedColor = AppTheme.current.colors.checkbox.checked,
+                            uncheckedColor = AppTheme.current.colors.checkbox.unchecked,
+                            checkmarkColor = AppTheme.current.colors.checkbox.checkmark,
                         ),
                     )
                     Text(stringResource(R.string.row_show_current), color = AppTheme.current.colors.text.primary)

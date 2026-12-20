@@ -27,24 +27,14 @@ class AppThemeValues(
         val status: Status,
         /** The panels that hold the fan layout controls. */
         val card: Color,
-        /** The onboarding banner, and its text. */
-        val banner: Color,
-        val bannerText: Color,
+        val banner: Banner,
         val bottomSheet: Color,
         val menu: Color,
         /** Dims the page behind a bottom sheet. */
         val scrim: Color,
-        val fieldBorder: Color,
-        val fieldFocusedBorder: Color,
-        val fieldLabel: Color,
-        val sliderThumb: Color,
-        val sliderActiveTrack: Color,
-        val sliderInactiveTrack: Color,
-        val sliderActiveTick: Color,
-        val sliderInactiveTick: Color,
-        val checkboxChecked: Color,
-        val checkboxCheckmark: Color,
-        val checkboxUnchecked: Color,
+        val field: Field,
+        val slider: Slider,
+        val checkbox: Checkbox,
         /** Behind the fan in the layout preview and its thumbnail. */
         val previewBackground: Color,
         /** The handles and spinner that mark what is selected or loading. */
@@ -56,6 +46,36 @@ class AppThemeValues(
         /** A quiet action with no fill. */
         val textButton: AppButtonColors,
     ) {
+        @Immutable
+        data class Banner(
+            /** The onboarding banner, and its text. */
+            val background: Color,
+            val text: Color,
+        )
+
+        @Immutable
+        data class Field(
+            val border: Color,
+            val focusedBorder: Color,
+            val label: Color,
+        )
+
+        @Immutable
+        data class Slider(
+            val thumb: Color,
+            val activeTrack: Color,
+            val inactiveTrack: Color,
+            val activeTick: Color,
+            val inactiveTick: Color,
+        )
+
+        @Immutable
+        data class Checkbox(
+            val checked: Color,
+            val checkmark: Color,
+            val unchecked: Color,
+        )
+
         @Immutable
         data class Text(
             val primary: Color,

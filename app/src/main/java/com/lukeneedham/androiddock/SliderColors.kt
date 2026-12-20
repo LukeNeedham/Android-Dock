@@ -9,10 +9,10 @@ import androidx.compose.runtime.Composable
 internal fun appSliderColors(): SliderColors {
     val colors = AppTheme.current.colors
     return SliderDefaults.colors(
-        thumbColor = colors.sliderThumb,
-        activeTrackColor = colors.sliderActiveTrack,
-        inactiveTrackColor = colors.sliderInactiveTrack,
-        activeTickColor = colors.sliderActiveTick,
-        inactiveTickColor = colors.sliderInactiveTick,
+        thumbColor = colors.slider.thumb,
+        activeTrackColor = colors.slider.activeTrack,
+        inactiveTrackColor = colors.slider.inactiveTrack,
+        activeTickColor = colors.slider.activeTick,
+        inactiveTickColor = colors.slider.inactiveTick,
     )
 }

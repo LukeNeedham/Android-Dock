@@ -168,19 +168,19 @@ internal fun OnboardingHeader(step: OnboardingStep) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.current.colors.banner)
+            .background(AppTheme.current.colors.banner.background)
             .topAndSideInsets()
             .padding(horizontal = 24.dp, vertical = 12.dp),
     ) {
         Text(
             stringResource(R.string.onboarding_header),
             fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
-            color = AppTheme.current.colors.bannerText,
+            color = AppTheme.current.colors.banner.text,
         )
         Text(
             stepCount(step),
             fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium,
-            color = AppTheme.current.colors.bannerText,
+            color = AppTheme.current.colors.banner.text,
         )
     }
 }
