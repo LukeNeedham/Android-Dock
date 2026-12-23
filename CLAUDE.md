@@ -28,7 +28,7 @@ accessibility is off after an update, Fan was installed from a file: install thr
 - Nothing can be built locally in the cloud session (no Android plugins offline). CI is the build.
 
 <!-- ci-workflows:begin (managed by LukeNeedham/ci-workflows, do not edit) -->
-- `.claude/skills/` (`lukeneedham-conventions` and the optional ones, such as `networking-setup`) and the callers `trigger_on_pull_request.yml`, `build_main.yml`, `delete_prereleases.yml`, `release.yml` in `.github/workflows/` are kept in sync from
+- `.claude/skills/` (`lukeneedham-conventions` and the optional ones, such as `networking-setup`) and the callers `trigger_on_pull_request.yml`, `build_main.yml`, `delete_prereleases.yml`, `release.yml`, `pr_conflicts.yml` in `.github/workflows/` are kept in sync from
   `LukeNeedham/ci-workflows` by CI, which keeps one PR titled "Sync from ci-workflows" open when they
   differ. Do not edit them here and do not copy them by hand: change them in ci-workflows. The callers
   hold no settings: every app is built the same way (see `docs/app-config.md` there).
