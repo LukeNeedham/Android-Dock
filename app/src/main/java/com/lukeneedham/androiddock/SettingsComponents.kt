@@ -80,7 +80,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.lukeneedham.common.ui.CrashesPage
 import com.lukeneedham.common.ui.DebugPage
 import com.lukeneedham.common.ui.LogsPage
-import com.lukeneedham.common.ui.ProvideDebugSettings
+import com.lukeneedham.common.ui.DebugRoot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
