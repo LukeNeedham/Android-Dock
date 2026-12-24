@@ -13,7 +13,7 @@ accessibility is off after an update, Fan was installed from a file: install thr
   `DebugKit.init` in `App`. Log with `Logger.i/d/w/e(...)` (no `Context` needed), never `Log` or
   `println`. Do not add another crash handler or log file. The debug, logs and crashes pages are the
   library's, wired in as `Route.Debug`, `Route.Logs` and `Route.Crashes` (`Route.kt`) in `Router` (`Router.kt`), which `AppNavigation` shows.
-- `Root` (called only by `MainActivity`) wraps its Compose content in `ProvideDebugSettings` (the library's single provider of debug
+- `Root` (called only by `MainActivity`) wraps its Compose content in `DebugRoot` (the library's single provider of debug
   composition locals). Keep it wrapped, even though no debug setting is read yet, so a setting added to the library
   later reaches the app with only a version bump.
 - Theme: the UI reads `AppTheme.current` only, never `MaterialTheme`. `AppThemeValues.Colors` (in `AppThemeValues.kt`; light and dark are `LightColors.kt` and `DarkColors.kt`, the typeface is `AppTheme.current.typefaces.body`) names a colour
